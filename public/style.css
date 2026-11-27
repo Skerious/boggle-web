@@ -1,0 +1,118 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f4f1ea;
+    color: #222;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: #1f3a5f;
+}
+
+header a, header span {
+    color: white;
+    margin-left: 16px;
+    text-decoration: none;
+}
+
+.logo {
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-left: 0;
+}
+
+main {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 24px;
+    background: white;
+    border-radius: 8px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin-top: 4px;
+}
+
+button, .bouton {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: #1f3a5f;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.secondaire {
+    background: #888;
+}
+
+.erreur {
+    color: #a00;
+}
+
+.info {
+    color: #060;
+}
+
+table {
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+td, th {
+    border-bottom: 1px solid #ddd;
+    padding: 6px;
+    text-align: left;
+}
+
+.grille {
+    font-family: monospace;
+}
+
+.deconnexion {
+    display: inline;
+    margin-left: 16px;
+}
+
+.deconnexion button {
+    padding: 0;
+    background: none;
+    font: inherit;
+}
+
+/* la grille de des de l'accueil */
+.grille-accueil {
+    display: grid;
+    grid-template-columns: repeat(4, 56px);
+    gap: 8px;
+    justify-content: center;
+    margin: 8px 0 24px;
+}
+
+.de {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    border-radius: 10px;
+    background: #f4f1ea;
+    border: 2px solid #1f3a5f;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #1f3a5f;
+}
