@@ -10,8 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mdp = $_POST['mot_de_passe'] ?? '';
     if (!Session::verifierCsrf()) {
         $erreurs[] = 'Formulaire expire, recommencez.';
-    } elseif (strlen($mdp) < 8 || strlen($mdp) > 72) {
-        $erreurs[] = 'Le mot de passe doit faire entre 8 et 72 caracteres.';
+    } elseif (!Joueur::motDePasseValide($mdp)) {
+        $erreurs[] = Joueur::REGLE_MOT_DE_PASSE;
     } elseif ($mdp !== ($_POST['confirmation'] ?? '')) {
         $erreurs[] = 'Les deux mots de passe sont differents.';
     } elseif ($dao->reinitialiser($jeton, $mdp)) {
@@ -31,8 +31,9 @@ Page::erreurs($erreurs);
 <?php else: ?>
     <form method="post">
         <?= Page::champCsrf() ?>
-        <label>Nouveau mot de passe <input type="password" name="mot_de_passe" minlength="8" maxlength="72" required></label>
-        <label>Confirmation <input type="password" name="confirmation" minlength="8" maxlength="72" required></label>
+        <label>Nouveau mot de passe <input type="password" name="mot_de_passe" minlength="12" maxlength="72" required></label>
+        <p class="aide">12 caracteres minimum, avec une majuscule, une minuscule, un chiffre et un caractere special.</p>
+        <label>Confirmation <input type="password" name="confirmation" minlength="12" maxlength="72" required></label>
         <button>Changer le mot de passe</button>
     </form>
 <?php endif; ?>

@@ -25,6 +25,10 @@ header("Content-Security-Policy: default-src 'self'");
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: no-referrer'); // le lien de reinitialisation ne part pas vers d'autres sites
+// en ligne (https) : le navigateur refusera ensuite de revenir en http pendant 1 an
+if (str_starts_with($config['url_site'], 'https://')) {
+    header('Strict-Transport-Security: max-age=31536000');
+}
 
 // cookie de session : pas lisible en JavaScript, pas envoye depuis un autre site, https en ligne
 session_set_cookie_params([

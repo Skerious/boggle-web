@@ -69,6 +69,13 @@ button, .bouton {
     color: #060;
 }
 
+/* petite aide sous un champ (regle du mot de passe) */
+.aide {
+    margin: -8px 0 12px;
+    font-size: 0.85em;
+    color: #555;
+}
+
 table {
     border-collapse: collapse;
     font-size: 0.9em;

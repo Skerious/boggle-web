@@ -36,19 +36,26 @@ P=test$RANDOM
 E=$P@exemple.fr
 
 r=$(curl -s -L -b $COOKIES -c $COOKIES "$URL/inscription.php" --data-urlencode "csrf=$(csrf inscription.php)" \
-    -d "pseudo=$P&email=$E&mot_de_passe=secret123&confirmation=secret123")
+    -d "pseudo=$P&email=$E&mot_de_passe=Secret#2026abc&confirmation=Secret#2026abc")
 verifier "inscription puis accueil" "$r" "Bonjour <strong>$P</strong>"
 
 r=$(curl -s -b $COOKIES -c $COOKIES "$URL/inscription.php" --data-urlencode "csrf=$(csrf inscription.php)" \
-    -d "pseudo=$P&email=autre$E&mot_de_passe=secret123&confirmation=secret123")
+    -d "pseudo=$P&email=autre$E&mot_de_passe=Secret#2026abc&confirmation=Secret#2026abc")
 verifier "pseudo deja pris" "$r" "deja utilise"
 
 r=$(curl -s -b $COOKIES -c $COOKIES "$URL/inscription.php" --data-urlencode "csrf=$(csrf inscription.php)" \
     -d "pseudo=a&email=pasunmail&mot_de_passe=court&confirmation=autre")
 verifier "formulaire invalide : 4 erreurs" "$(echo "$r" | grep -c 'class="erreur"')" "4"
 
+# mots de passe faibles refuses (dont l'exemple admin / admin1234 donne en cours)
+for mdp in 'admin1234' 'Admin1234567' 'admin#1234567' "${P}#A1bcdefg"; do
+    r=$(curl -s -b $COOKIES -c $COOKIES "$URL/inscription.php" --data-urlencode "csrf=$(csrf inscription.php)" \
+        -d "pseudo=$P&email=f$E" --data-urlencode "mot_de_passe=$mdp" --data-urlencode "confirmation=$mdp")
+    verifier "mot de passe faible refuse ($mdp)" "$r" "au moins 12 caracteres"
+done
+
 r=$(curl -s -b $COOKIES -c $COOKIES "$URL/inscription.php" \
-    -d "csrf=faux&pseudo=x$P&email=x$E&mot_de_passe=secret123&confirmation=secret123")
+    -d "csrf=faux&pseudo=x$P&email=x$E&mot_de_passe=Secret#2026abc&confirmation=Secret#2026abc")
 verifier "jeton CSRF faux refuse" "$r" "Formulaire expire"
 
 deconnecter
@@ -60,7 +67,7 @@ r=$(curl -s -b $COOKIES -c $COOKIES "$URL/connexion.php" --data-urlencode "csrf=
 verifier "connexion mauvais mot de passe" "$r" "Pseudo ou mot de passe incorrect"
 
 r=$(curl -s -L -b $COOKIES -c $COOKIES "$URL/connexion.php" --data-urlencode "csrf=$(csrf connexion.php)" \
-    -d "pseudo=$P&mot_de_passe=secret123")
+    -d "pseudo=$P&mot_de_passe=Secret#2026abc")
 verifier "connexion" "$r" "Bonjour <strong>$P</strong>"
 deconnecter
 
@@ -76,18 +83,18 @@ verifier "mail ecrit avec le lien" "$LIEN" "jeton="
 JETON=${LIEN##*jeton=}
 
 r=$(curl -s -b $COOKIES -c $COOKIES "$URL/reinitialiser.php?jeton=$JETON" \
-    --data-urlencode "csrf=$(csrf "reinitialiser.php?jeton=$JETON")" -d "mot_de_passe=nouveau456&confirmation=nouveau456")
+    --data-urlencode "csrf=$(csrf "reinitialiser.php?jeton=$JETON")" -d "mot_de_passe=Nouveau#4567xy&confirmation=Nouveau#4567xy")
 verifier "nouveau mot de passe" "$r" "Mot de passe change"
 
 r=$(curl -s -b $COOKIES -c $COOKIES "$URL/reinitialiser.php?jeton=$JETON")
 verifier "le lien ne sert qu'une fois" "$r" "a expire ou a deja servi"
 
 r=$(curl -s -b $COOKIES -c $COOKIES "$URL/connexion.php" --data-urlencode "csrf=$(csrf connexion.php)" \
-    -d "pseudo=$P&mot_de_passe=secret123")
+    -d "pseudo=$P&mot_de_passe=Secret#2026abc")
 verifier "ancien mot de passe refuse" "$r" "incorrect"
 
 r=$(curl -s -L -b $COOKIES -c $COOKIES "$URL/connexion.php" --data-urlencode "csrf=$(csrf connexion.php)" \
-    -d "pseudo=$P&mot_de_passe=nouveau456")
+    -d "pseudo=$P&mot_de_passe=Nouveau#4567xy")
 verifier "connexion avec le nouveau mot de passe" "$r" "Bonjour <strong>$P</strong>"
 
 r=$(curl -s -b $COOKIES -c $COOKIES "$URL/mes_parties.php")
@@ -118,7 +125,7 @@ for i in 1 2 3 4 5; do
         -d "pseudo=$P&mot_de_passe=faux$i" >/dev/null
 done
 r=$(curl -s -b $COOKIES -c $COOKIES "$URL/connexion.php" --data-urlencode "csrf=$(csrf connexion.php)" \
-    -d "pseudo=$P&mot_de_passe=nouveau456")
+    -d "pseudo=$P&mot_de_passe=Nouveau#4567xy")
 verifier "blocage apres 5 essais rates" "$r" "Reessayez dans 15 minutes"
 
 r=$(curl -s -D - -o /dev/null -b $COOKIES -c $COOKIES "$URL/index.php")
