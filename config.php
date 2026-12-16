@@ -14,7 +14,8 @@ return [
     'url_site' => getenv('BOGGLE_URL') ?: 'http://localhost:8000',
 
     // 'fichier' : les mails sont ecrits dans le dossier mails/ (pour tester sans serveur mail)
-    // 'smtp' : envoi avec PHPMailer (variables SMTP_USER et SMTP_PASS)
+    // 'smtp' : envoi avec PHPMailer (variables SMTP_USER et SMTP_PASS), en local
+    // 'api' : relais d'envoi de l'enseignant (variable RELAY_API_KEY), obligatoire en ligne
     'envoi_mail' => getenv('BOGGLE_ENVOI_MAIL') ?: 'fichier',
 
     // a mettre a 1 seulement sur sa machine, pour voir les erreurs PHP

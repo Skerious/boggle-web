@@ -33,8 +33,9 @@ ne soit dans le depot :
 | `BOGGLE_DSN` | base PostgreSQL | `pgsql:dbname=boggle` |
 | `BOGGLE_BDD_UTILISATEUR`, `BOGGLE_BDD_MDP` | compte de la base | aucun |
 | `BOGGLE_URL` | adresse du site (lien du mail) | `http://localhost:8000` |
-| `BOGGLE_ENVOI_MAIL` | `fichier` (mails ecrits dans `mails/`) ou `smtp` | `fichier` |
+| `BOGGLE_ENVOI_MAIL` | `fichier` (mails ecrits dans `mails/`), `smtp` (en local) ou `api` (en ligne) | `fichier` |
 | `SMTP_USER`, `SMTP_PASS` | compte mail pour PHPMailer | aucun |
+| `RELAY_API_KEY` | cle du relais d'envoi de l'enseignant (mode `api`) | aucune |
 | `BOGGLE_DEBUG` | `1` pour voir les erreurs PHP en local | erreurs cachees |
 
 Exemple pour envoyer de vrais mails en local avec le compte etudiant :
@@ -46,6 +47,11 @@ read -s SMTP_PASS && export SMTP_PASS
 php -S localhost:8000 -t public
 ```
 
+En ligne, Render bloque le SMTP : le site passe par le relais d'envoi de l'enseignant.
+Sur l'hebergeur, mettre `BOGGLE_ENVOI_MAIL=api`, `BOGGLE_URL=https://adresse-du-site` (la meme que celle
+declaree sur la page API relais) et `RELAY_API_KEY` (la cle generee depuis le profil). Le relais
+n'ecrit qu'aux adresses `@edu.univ-eiffel.fr`.
+
 ## Organisation
 
 | Fichier | Role |
@@ -56,7 +62,7 @@ php -S localhost:8000 -t public
 | `src/Joueur.php` | Un joueur (id, pseudo) |
 | `src/JoueurDAO.php` | Toutes les requetes SQL sur les joueurs |
 | `src/Session.php` | Joueur connecte et jeton anti-CSRF |
-| `src/Courrier.php` | Envoi des mails (PHPMailer, ou ecriture dans un fichier) |
+| `src/Courrier.php` | Envoi des mails (relais en ligne, PHPMailer en local, ou ecriture dans un fichier) |
 | `src/Page.php` | Haut et bas de page communs, echappement du HTML |
 | `lib/PHPMailer/` | La bibliotheque PHPMailer (fichiers d'origine, licence LGPL) |
 

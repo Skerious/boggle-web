@@ -31,17 +31,17 @@ Djibril OUBOUZID, BUT 2 Informatique, SAE S3.
 - `X-Frame-Options: DENY` (pas d'affichage du site dans une iframe piege), `X-Content-Type-Options: nosniff`.
 
 **Configuration et erreurs**
-- Aucun mot de passe dans le depot : base, SMTP et adresse du site sont lus dans des variables d'environnement.
+- Aucun mot de passe dans le depot : base, SMTP, cle du relais et adresse du site sont lus dans des variables d'environnement.
 - Seul le dossier `public/` est visible depuis le navigateur ; le code et la configuration sont au-dessus.
 - Erreurs techniques jamais affichees (`display_errors` a 0) : message neutre pour le joueur, detail dans le journal.
-- Mails envoyes par PHPMailer en SMTP chiffre (SSL/TLS), avec un delai maximal de 10 secondes.
+- En ligne, mails envoyes par le relais de l'enseignant (HTTPS, cle `RELAY_API_KEY` dans l'environnement) ; en local, par PHPMailer en SMTP chiffre (SSL/TLS). Delai maximal de 10 secondes dans les deux cas.
+- Le journal ne garde que le code de retour du relais, jamais l'adresse ni le lien. Le joueur voit toujours le meme message, que le compte existe ou non et que l'envoi marche ou pas.
 
 **Donnees personnelles**
 - On ne demande que le necessaire : pseudo, email, mot de passe. L'email reste prive (vue `profil_public` du L2).
 
 ## Ce qui manque encore et qui me parait important
 
-- **Envoi par l'API relais en ligne** : obligatoire en production, a brancher a la mise en ligne (cle en variable d'environnement).
 - **HTTPS partout** : depend de l'hebergeur ; ajouter l'en-tete `Strict-Transport-Security` une fois en ligne.
 - **Blocage par pseudo** : il peut servir a bloquer le compte de quelqu'un d'autre. Mieux : limiter aussi par adresse IP.
 - **Verification de l'email a l'inscription** : aujourd'hui on peut s'inscrire avec l'adresse d'un autre.

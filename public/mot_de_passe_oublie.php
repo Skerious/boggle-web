@@ -12,10 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $dao = new JoueurDAO(BaseDeDonnees::connexion($config));
         $jeton = $dao->creerReinitialisation($email);
         if ($jeton !== null) {
-            $lien = $config['url_site'] . '/reinitialiser.php?jeton=' . $jeton;
+            $lien = rtrim($config['url_site'], '/') . '/reinitialiser.php?jeton=' . $jeton;
             $courrier = new Courrier($config['envoi_mail']);
-            $courrier->envoyer($email, 'Boggle : nouveau mot de passe',
-                "Pour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n$lien\n");
+            $courrier->envoyerReinitialisation($email, $lien);
         }
         // meme message que l'adresse existe ou non
         $envoye = true;
