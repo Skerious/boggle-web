@@ -31,9 +31,16 @@ Page::erreurs($erreurs);
 <?php else: ?>
     <form method="post">
         <?= Page::champCsrf() ?>
-        <label>Nouveau mot de passe <input type="password" name="mot_de_passe" minlength="12" maxlength="72" required></label>
-        <p class="aide">12 caracteres minimum, avec une majuscule, une minuscule, un chiffre et un caractere special.</p>
-        <label>Confirmation <input type="password" name="confirmation" minlength="12" maxlength="72" required></label>
+        <label>Nouveau mot de passe <input type="password" name="mot_de_passe" id="mot_de_passe" minlength="12" maxlength="72" required></label>
+        <label>Confirmation <input type="password" name="confirmation" id="confirmation" minlength="12" maxlength="72" required></label>
+        <ul class="regles" id="regles" aria-live="polite">
+            <li data-regle="longueur">12 caracteres minimum</li>
+            <li data-regle="majuscule">Une majuscule</li>
+            <li data-regle="minuscule">Une minuscule</li>
+            <li data-regle="chiffre">Un chiffre</li>
+            <li data-regle="special">Un caractere special (#, !, ?, ...)</li>
+            <li data-regle="identiques">Les deux mots de passe sont identiques</li>
+        </ul>
         <button>Changer le mot de passe</button>
     </form>
 <?php endif; ?>

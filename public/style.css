@@ -1,125 +1,369 @@
+/* Theme Boggle : des couleur ivoire sur un plateau bleu nuit, accent orange du sablier */
+:root {
+    --bleu: #1f3a5f;
+    --bleu-fonce: #152a45;
+    --fond: #efe8da;
+    --carte: #fffdf8;
+    --ivoire: #fbf6ea;
+    --orange: #e07a1f;
+    --orange-fonce: #c4660f;
+    --texte: #24292f;
+    --gris: #6b7280;
+    --bord: #d9d2c3;
+    --vert: #2e7d32;
+    --rouge: #c62828;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
-    background: #f4f1ea;
-    color: #222;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    color: var(--texte);
+    background-color: var(--fond);
+    /* petits points discrets, comme le feutre d'un plateau */
+    background-image: radial-gradient(rgba(31, 58, 95, 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+    min-height: 100vh;
 }
+
+a {
+    color: var(--bleu);
+}
+
+a:hover {
+    color: var(--orange-fonce);
+}
+
+/* ---------- en-tete ---------- */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     padding: 12px 24px;
-    background: #1f3a5f;
+    background: var(--bleu);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-header a, header span {
-    color: white;
-    margin-left: 16px;
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+header nav a,
+header nav span {
+    color: #fff;
     text-decoration: none;
 }
 
-.logo {
-    font-weight: bold;
-    letter-spacing: 4px;
-    margin-left: 0;
+header nav a:hover {
+    color: #ffd7ad;
 }
 
-main {
-    max-width: 420px;
-    margin: 40px auto;
-    padding: 24px;
-    background: white;
-    border-radius: 8px;
+/* le logo : chaque lettre est un petit de */
+.logo {
+    display: flex;
+    gap: 4px;
+    text-decoration: none;
 }
+
+.logo span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--ivoire);
+    color: var(--bleu);
+    font-weight: 800;
+    font-size: 0.95em;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.logo span:nth-child(even) {
+    transform: rotate(-4deg);
+}
+
+.logo span:nth-child(3n) {
+    transform: rotate(3deg);
+}
+
+.deconnexion {
+    display: inline;
+    margin: 0;
+}
+
+.deconnexion button {
+    padding: 4px 12px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9em;
+}
+
+.deconnexion button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- contenu ---------- */
+
+main {
+    max-width: 460px;
+    margin: 40px auto;
+    padding: 28px 32px;
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(31, 58, 95, 0.12);
+}
+
+/* la page des parties a besoin de plus de place pour le tableau */
+main:has(table) {
+    max-width: 760px;
+}
+
+h1 {
+    margin: 0 0 20px;
+    color: var(--bleu);
+    font-size: 1.6em;
+    line-height: 1.2;
+}
+
+/* ---------- formulaires ---------- */
 
 form label {
     display: block;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 0.95em;
 }
 
 form input {
     display: block;
     width: 100%;
-    box-sizing: border-box;
-    padding: 8px;
-    margin-top: 4px;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    font-weight: normal;
+    transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-button, .bouton {
+form input:focus {
+    outline: none;
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.18);
+}
+
+button,
+.bouton {
     display: inline-block;
-    padding: 8px 16px;
+    padding: 10px 20px;
     border: none;
-    border-radius: 4px;
-    background: #1f3a5f;
-    color: white;
+    border-radius: 8px;
+    background: var(--orange);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+}
+
+button:hover,
+.bouton:hover {
+    background: var(--orange-fonce);
+    color: #fff;
+}
+
+button:active,
+.bouton:active {
+    transform: translateY(1px);
+}
+
+form button {
+    width: 100%;
+    margin-top: 6px;
 }
 
 .secondaire {
-    background: #888;
+    background: var(--bleu);
+}
+
+.secondaire:hover {
+    background: var(--bleu-fonce);
+}
+
+/* ---------- messages ---------- */
+
+.erreur,
+.info {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border-left: 4px solid;
 }
 
 .erreur {
-    color: #a00;
+    color: var(--rouge);
+    background: #fdecea;
+    border-color: var(--rouge);
 }
 
 .info {
-    color: #060;
+    color: var(--vert);
+    background: #e8f5e9;
+    border-color: var(--vert);
 }
 
-/* petite aide sous un champ (regle du mot de passe) */
 .aide {
-    margin: -8px 0 12px;
+    margin: -8px 0 14px;
     font-size: 0.85em;
-    color: #555;
+    color: var(--gris);
 }
+
+/* conditions du mot de passe (mises a jour par mot_de_passe.js) */
+.regles {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: var(--ivoire);
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+    font-size: 0.88em;
+}
+
+.regles li {
+    padding: 2px 0 2px 24px;
+    position: relative;
+    color: var(--gris);
+}
+
+.regles li::before {
+    content: "\2022";
+    position: absolute;
+    left: 6px;
+}
+
+.regles li.manque {
+    color: var(--rouge);
+}
+
+.regles li.manque::before {
+    content: "\2717";
+    left: 4px;
+}
+
+.regles li.ok {
+    color: var(--vert);
+}
+
+.regles li.ok::before {
+    content: "\2713";
+    left: 4px;
+}
+
+/* ---------- tableau des parties ---------- */
 
 table {
+    width: 100%;
     border-collapse: collapse;
-    font-size: 0.9em;
+    font-size: 0.92em;
 }
 
-td, th {
-    border-bottom: 1px solid #ddd;
-    padding: 6px;
+th {
+    background: var(--bleu);
+    color: #fff;
+    font-weight: 600;
+}
+
+th:first-child {
+    border-top-left-radius: 8px;
+}
+
+th:last-child {
+    border-top-right-radius: 8px;
+}
+
+td,
+th {
+    padding: 8px 10px;
     text-align: left;
 }
 
+td {
+    border-bottom: 1px solid var(--bord);
+}
+
+tr:nth-child(odd) td {
+    background: var(--ivoire);
+}
+
 .grille {
-    font-family: monospace;
+    font-family: ui-monospace, Consolas, monospace;
+    letter-spacing: 1px;
 }
 
-.deconnexion {
-    display: inline;
-    margin-left: 16px;
-}
+/* ---------- grille de des de l'accueil ---------- */
 
-.deconnexion button {
-    padding: 0;
-    background: none;
-    font: inherit;
-}
-
-/* la grille de des de l'accueil */
 .grille-accueil {
     display: grid;
-    grid-template-columns: repeat(4, 56px);
+    grid-template-columns: repeat(4, 60px);
     gap: 8px;
     justify-content: center;
-    margin: 8px 0 24px;
+    width: max-content;
+    margin: 4px auto 24px;
+    padding: 12px;
+    background: var(--bleu);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .de {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 56px;
+    height: 60px;
     border-radius: 10px;
-    background: #f4f1ea;
-    border: 2px solid #1f3a5f;
-    font-size: 1.6em;
-    font-weight: bold;
-    color: #1f3a5f;
+    background: var(--ivoire);
+    font-size: 1.7em;
+    font-weight: 800;
+    color: var(--bleu);
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.de:nth-child(5n + 2) {
+    transform: rotate(-3deg);
+}
+
+.de:nth-child(7n + 3) {
+    transform: rotate(4deg);
+}
+
+/* ---------- petits ecrans ---------- */
+
+@media (max-width: 520px) {
+    main {
+        margin: 16px;
+        padding: 20px;
+    }
+
+    .grille-accueil {
+        grid-template-columns: repeat(4, 52px);
+    }
+
+    .de {
+        height: 52px;
+        font-size: 1.4em;
+    }
 }

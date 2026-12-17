@@ -48,7 +48,7 @@ r=$(curl -s -b $COOKIES -c $COOKIES "$URL/inscription.php" --data-urlencode "csr
 verifier "formulaire invalide : 4 erreurs" "$(echo "$r" | grep -c 'class="erreur"')" "4"
 
 # mots de passe faibles refuses (dont l'exemple admin / admin1234 donne en cours)
-for mdp in 'admin1234' 'Admin1234567' 'admin#1234567' "${P}#A1bcdefg"; do
+for mdp in 'admin1234' 'Admin1234567' 'admin#1234567' 'ADMIN#1234567'; do
     r=$(curl -s -b $COOKIES -c $COOKIES "$URL/inscription.php" --data-urlencode "csrf=$(csrf inscription.php)" \
         -d "pseudo=$P&email=f$E" --data-urlencode "mot_de_passe=$mdp" --data-urlencode "confirmation=$mdp")
     verifier "mot de passe faible refuse ($mdp)" "$r" "au moins 12 caracteres"

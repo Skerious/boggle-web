@@ -14,10 +14,11 @@ class Page
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= self::e($titre) ?> - Boggle</title>
     <link rel="stylesheet" href="style.css">
+    <script src="mot_de_passe.js" defer></script>
 </head>
 <body>
 <header>
-    <a href="index.php" class="logo">BOGGLE</a>
+    <a href="index.php" class="logo" aria-label="Boggle, accueil"><span>B</span><span>O</span><span>G</span><span>G</span><span>L</span><span>E</span></a>
     <nav>
         <?php if ($joueur !== null): ?>
             <span><?= self::e($joueur->getPseudo()) ?></span>

@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $erreurs[] = "L'adresse mail n'est pas valide.";
     }
-    if (!Joueur::motDePasseValide($mdp, $pseudo)) {
+    if (!Joueur::motDePasseValide($mdp)) {
         $erreurs[] = Joueur::REGLE_MOT_DE_PASSE;
     }
     if ($mdp !== $confirmation) {
@@ -47,9 +47,16 @@ Page::erreurs($erreurs);
     <?= Page::champCsrf() ?>
     <label>Pseudo <input name="pseudo" value="<?= Page::e($pseudo) ?>" required></label>
     <label>Adresse mail <input type="email" name="email" value="<?= Page::e($email) ?>" required></label>
-    <label>Mot de passe <input type="password" name="mot_de_passe" minlength="12" maxlength="72" required></label>
-    <p class="aide">12 caracteres minimum, avec une majuscule, une minuscule, un chiffre et un caractere special.</p>
-    <label>Confirmation <input type="password" name="confirmation" minlength="12" maxlength="72" required></label>
+    <label>Mot de passe <input type="password" name="mot_de_passe" id="mot_de_passe" minlength="12" maxlength="72" required></label>
+    <label>Confirmation <input type="password" name="confirmation" id="confirmation" minlength="12" maxlength="72" required></label>
+    <ul class="regles" id="regles" aria-live="polite">
+        <li data-regle="longueur">12 caracteres minimum</li>
+        <li data-regle="majuscule">Une majuscule</li>
+        <li data-regle="minuscule">Une minuscule</li>
+        <li data-regle="chiffre">Un chiffre</li>
+        <li data-regle="special">Un caractere special (#, !, ?, ...)</li>
+        <li data-regle="identiques">Les deux mots de passe sont identiques</li>
+    </ul>
     <button>Creer mon compte</button>
 </form>
 <p>Deja un compte ? <a href="connexion.php">Se connecter</a></p>
